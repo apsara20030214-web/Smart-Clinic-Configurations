@@ -1,0 +1,12 @@
+server:
+  port: 9001
+
+eureka:
+  instance:
+    hostname: ${vmid:${HOSTNAME:${HOST_IP:unknown-host}}}
+    prefer-ip-address: true
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URLS}
